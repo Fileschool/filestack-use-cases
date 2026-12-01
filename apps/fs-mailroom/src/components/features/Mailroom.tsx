@@ -13,10 +13,10 @@ import type { IEnvelopeOcrResult, IOcrResult, IStoredFile } from '@/interfaces/f
 
 /** Who the mailroom can route to. In production this is your directory. */
 const DIRECTORY = [
-  { name: "Amara Okafor", team: "Finance" },
+  { name: "Sarah Mitchell", team: "Finance" },
   { name: "Daniel Whitfield", team: "Legal" },
-  { name: "Zainab Bello", team: "Operations" },
-  { name: "Kwabena Mensah", team: "Facilities" },
+  { name: "Emma Clarke", team: "Operations" },
+  { name: "Tom Hargreaves", team: "Facilities" },
   { name: "Petra Novak", team: "People" },
 ];
 

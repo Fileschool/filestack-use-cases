@@ -83,7 +83,7 @@ const q = (value: string) => `'${value.replace(/'/g, "''")}'`;
 
 const MEMBERS = [
   ['mem_arkwright', 'Josephine Arkwright', 'j.arkwright@example.com', '07700 900418', 'AM-4471-22', 'home_buildings', '14 Wetherby Rise, Harrogate HG2 8PT', '2011-04-02'],
-  ['mem_oyelaran', 'Tunde Oyelaran', 't.oyelaran@example.com', '07700 900233', 'AM-6620-19', 'home_contents', 'Flat 6, Carlow Court, Bristol BS1 4RN', '2019-09-11'],
+  ['mem_oyelaran', 'Martin Oakley', 'm.oakley@example.com', '07700 900233', 'AM-6620-19', 'home_contents', 'Flat 6, Carlow Court, Bristol BS1 4RN', '2019-09-11'],
   ['mem_dunleavy', 'Marie Dunleavy', 'm.dunleavy@example.com', '07700 900771', 'AM-3318-24', 'small_business', 'Dunleavy Bakehouse, 3 Mill Street, Kendal LA9 4DN', '2024-01-30'],
   ['mem_whitcombe', 'Peter Whitcombe', 'p.whitcombe@example.com', '07700 900654', 'AM-1902-08', 'property_owners', '22a Erskine Terrace, Glasgow G12 8RS', '2008-06-19'],
   ['mem_nakamura', 'Aiko Nakamura', 'a.nakamura@example.com', '07700 900302', 'AM-7745-21', 'home_contents', '9 Priory Gardens, Norwich NR1 3QF', '2021-11-05'],

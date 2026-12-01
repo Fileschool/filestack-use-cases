@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const AGENTS = [
   {
-    name: "Amara Okafor",
+    name: "Sarah Mitchell",
     city: "Toronto, ON",
     focus: "Downtown condos & lofts",
     years: 8,

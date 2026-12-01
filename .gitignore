@@ -36,3 +36,13 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+videos/
+articles/videos/.tts/
+
+recording-sample/
+articles/
+
+HANDOFF.md
+SEO.md
+.npmrc

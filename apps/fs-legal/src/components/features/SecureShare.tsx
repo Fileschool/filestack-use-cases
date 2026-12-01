@@ -76,7 +76,7 @@ export function SecureShare() {
   const recordSubmission = useSubmissionStore((state) => state.add);
   const [overlayHandle, setOverlayHandle] = useState<string | null>(null);
   const [file, setFile] = useState<IStoredFile | null>(null);
-  const [recipient, setRecipient] = useState("A. Okafor");
+  const [recipient, setRecipient] = useState("C. Ellis");
   const [share, setShare] = useState<Share | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

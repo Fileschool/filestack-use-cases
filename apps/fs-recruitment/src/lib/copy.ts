@@ -83,7 +83,7 @@ export const BRAND = {
     loginIntro:
       'Sign in to the pipeline to review applications that have cleared screening.',
     accounts: [
-      { name: 'Nadia Okonkwo', role: 'Head of Talent', email: 'n.okonkwo@hollis.example' },
+      { name: 'Rachel Bennett', role: 'Head of Talent', email: 'r.bennett@hollis.example' },
       { name: 'Greg Mulvaney', role: 'Technical Recruiter', email: 'g.mulvaney@hollis.example' },
     ],
     title: 'Application pipeline',

@@ -79,9 +79,9 @@ function dueIn(days: number): string {
 const LECTURERS = [
   {
     id: "lec_okafor",
-    name: "Amara Okafor",
+    name: "Sarah Mitchell",
     title: "Dr.",
-    email: "a.okafor@fsedu.example",
+    email: "s.mitchell@fsedu.example",
     department: "Computer Science",
     course: "CS 204 - Web Systems",
     accent: "indigo",
@@ -100,16 +100,16 @@ const LECTURERS = [
 const STUDENTS = [
   {
     id: "stu_bello",
-    name: "Zainab Bello",
-    email: "z.bello@fsedu.example",
+    name: "Emma Clarke",
+    email: "e.clarke@fsedu.example",
     course: "CS 204 - Web Systems",
     lecturerId: "lec_okafor",
     accent: "rose",
   },
   {
     id: "stu_mensah",
-    name: "Kwabena Mensah",
-    email: "k.mensah@fsedu.example",
+    name: "Tom Hargreaves",
+    email: "t.hargreaves@fsedu.example",
     course: "CS 204 - Web Systems",
     lecturerId: "lec_okafor",
     accent: "amber",
@@ -140,8 +140,8 @@ const STUDENTS = [
   },
   {
     id: "stu_adeyemi",
-    name: "Tunde Adeyemi",
-    email: "t.adeyemi@fsedu.example",
+    name: "Oliver Grant",
+    email: "o.grant@fsedu.example",
     course: "MTH 118 - Linear Algebra",
     lecturerId: "lec_whitfield",
     accent: "orange",
