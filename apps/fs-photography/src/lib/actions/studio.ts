@@ -13,7 +13,7 @@ export type ActionResult = { ok?: boolean; error?: string; faces?: number };
 const HANDLE = /^[A-Za-z0-9_-]{8,64}$/;
 
 function refresh() {
-  revalidatePath('/demo');
+  revalidatePath('/');
   revalidatePath('/gallery/[code]', 'page');
 }
 

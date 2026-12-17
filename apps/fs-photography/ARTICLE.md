@@ -8,6 +8,15 @@ We built a demo studio for this on Filestack and called it **Shutterline**. The 
 
 This walkthrough covers the face tasks, the rule that decides who sees whom, and what we found when we ran face detection on the eight photos in the demo shoot.
 
+## Key takeaways
+
+- **detect_faces returns numbered boxes.** `export:true` gives JSON: an `id`, `x`, `y`, `width` and `height` per face, in pixels of the image it ran on.
+- **Run every face task at the same size.** blur_faces and crop_faces take face numbers, so they must see the same image detect_faces saw.
+- **Detection misses faces.** It found one face in a photo with several children. Review every photo, not just the faces found.
+- **Store blurred copies as files.** A blurred URL still contains the original's handle. Store the result and deliver only that.
+- **Deliver nothing unchecked.** A photo without face detection, or without its release copy, isn't delivered.
+- **A localhost 403 can be your own allowlist.** Check the application's allowed domains when images fail only in development.
+
 ## What We're Building
 
 | Filestack task | What it does here |
@@ -82,6 +91,9 @@ Filestack finds faces. It doesn't identify people, and the demo doesn't try. The
 
 Assigning a face to a family also adds the photo to that family's gallery, since a family whose child is in a photo should get it.
 
+![The studio's face review: the family photo with three numbered boxes, face 1 green and faces 2 and 3 red, next to the consent list](article-images/05-studio-face-review.jpg)
+*The studio on its home page. Face 1 is the Okafor father (consent), faces 2 and 3 are assigned to the Brennan and Lindqvist families (no consent). The badge reads "3 release copies to make". Detection took 1.8 seconds.*
+
 ## Step 3: The Rule That Decides Who Sees Whom
 
 The whole privacy logic is one pure function in `src/lib/release.ts`:
@@ -136,6 +148,11 @@ export function deliverable(photo, families, copies, viewerId): string | null {
 
 Two `null`s do the safety work. A photo nobody has run detection on is never delivered. And a photo whose release copy hasn't been made yet isn't delivered either, so nothing unblurred can slip out between assigning faces and publishing.
 
+**Publish galleries** makes every release copy that's missing. With the one reviewed photo, it took 12.8 seconds in our production run. The **Public copy** toggle then shows what the contact sheet gets:
+
+![The same photo in the studio with "Public copy" selected: the two children's faces blurred, the father sharp](article-images/06-studio-public-copy.jpg)
+*The public copy after publishing. "Published. Galleries are up to date."*
+
 ## Step 5: Headshots, Proofs, the Contact Sheet and the Zip
 
 **Headshots.** `crop_faces` cuts one face out of a group photo, with room around it:
@@ -168,6 +185,11 @@ https://cdn.filestackcontent.com/YOUR_API_KEY/zip/content=filename:"okafor-famil
 
 Our two-photo test zip came back in 3.2 seconds. `filename` names the archive; the files inside keep their stored names. Ours were called `photo-1509042239860-f550ce710b93.jpg`, because that's what they were stored as. If the names inside matter, set filenames when you store the release copies.
 
+Parents open their gallery from **Find a gallery** on the home page, with the code from their child's card:
+
+![The Okafor family gallery: a headshot of the father and a watermarked proof with the two other children blurred](article-images/07-family-gallery.jpg)
+*The Okafor gallery for code OKA-2741. Faces 2 and 3 belong to other families without consent, so they stay blurred in the Okafor proof.*
+
 ## A Problem We Hit: 403 From Localhost
 
 When we ran the apps in this series locally, images on the page failed while the same URLs worked in curl. The difference was the `Referer` header. With a `localhost` referer, any transformation that wasn't already cached came back `403 Forbidden`. With no referer, or a filestack.com referer, it came back `200`.
@@ -183,15 +205,6 @@ That points at a domain allowlist on the Filestack application. If your images f
 **Turn Security on.** The demo assumes it's off, so CDN URLs are unsigned. For a real school, sign every gallery URL with a short policy, so a forwarded link stops working.
 
 **Put downloads behind whatever the gallery sells.** The demo's zip is free. A real gallery would sell prints or downloads first.
-
-## Key takeaways
-
-- **detect_faces returns numbered boxes.** `export:true` gives JSON: an `id`, `x`, `y`, `width` and `height` per face, in pixels of the image it ran on.
-- **Run every face task at the same size.** blur_faces and crop_faces take face numbers, so they must see the same image detect_faces saw.
-- **Detection misses faces.** It found one face in a photo with several children. Review every photo, not just the faces found.
-- **Store blurred copies as files.** A blurred URL still contains the original's handle. Store the result and deliver only that.
-- **Deliver nothing unchecked.** A photo without face detection, or without its release copy, isn't delivered.
-- **A localhost 403 can be your own allowlist.** Check the application's allowed domains when images fail only in development.
 
 ## Further reading
 

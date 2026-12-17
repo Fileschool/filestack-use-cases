@@ -18,13 +18,13 @@ export const SITE: IDemoSite = {
     'user generated content uploads',
   ],
   intro:
-    'Anyone can pin a photo to Corkboard without signing in. The Filestack picker uploads it from the browser, the server stores a copy with its EXIF data removed (rotate=deg:exif, then no_metadata), reads its size with imagesize so the grid can reserve space, and deletes the original. Every tile is a resized WebP from the Filestack CDN. After 48 hours a signed remove call deletes the file from storage.',
+    'Anyone can pin a photo to Corkboard without signing in. The Filestack picker uploads it from the browser, the server stores a copy with its EXIF data removed (rotate=deg:exif, then output=strip:true), reads its size with imagesize so the grid can reserve space, and deletes the original. Every tile is a resized WebP from the Filestack CDN. After 48 hours a signed remove call deletes the file from storage.',
   screenshot: '',
   screenshotAlt: 'Public image sharing board built on Filestack, with a masonry grid of photos',
   sourcePath: 'apps/fs-imagesharing',
   features: [
     { name: 'Uploads', task: 'File Picker', what: 'Sends the photo from the browser to Filestack, shrunk to 2400 px first.' },
-    { name: 'Metadata stripping', task: 'rotate=deg:exif/no_metadata', what: 'Removes GPS and camera data from the copy that goes on the board.' },
+    { name: 'Metadata stripping', task: 'rotate=deg:exif/output=strip:true', what: 'Removes GPS and camera data from the copy that goes on the board.' },
     { name: 'Image size', task: 'imagesize', what: 'Returns width and height so the grid reserves space before the photo loads.' },
     { name: 'Delivery', task: 'resize + output=format:webp', what: 'Serves each tile at the width the browser asks for.' },
     { name: 'Expiry', task: 'DELETE /api/file (signed)', what: 'Deletes every visitor photo from storage after 48 hours.' },

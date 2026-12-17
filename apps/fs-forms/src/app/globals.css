@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  /* Ink, paper and one violet accent */
+  --brand-900: #14161f;
+  --brand-800: #22252f;
+  --brand-700: #353946;
+  --brand-600: #4f5463;
+  --brand-500: #6c7182;
+  --brand-400: #9297a6;
+  --brand-300: #c3c6d0;
+  --brand-200: #dfe1e7;
+  --brand-100: #eceef2;
+  --brand-50: #f6f7f9;
+
+  --paper: #f6f7f9;
+  --surface: #ffffff;
+  --ink: var(--brand-900);
+  --accent: #5b4bdb;
+  --accent-dark: #4636c2;
+  --accent-soft: #ecebfc;
+  --ok: #1f8a5b;
+  --warn: #b45309;
+  --danger: #c2372b;
+
+  --font-display: var(--font-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; }
+.font-mono { font-family: var(--font-mono); }
+.muted { color: var(--brand-500); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.card { background: var(--surface); border: 1px solid var(--brand-200); border-radius: 16px; }
+
+.label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: .4rem; color: var(--brand-700); }
+.input {
+  width: 100%; padding: .65rem .85rem; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--brand-300); border-radius: 10px; font-size: .9rem;
+}
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+textarea.input { resize: vertical; min-height: 6rem; }
+
+.btn-primary, .btn-secondary, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  padding: .6rem 1.05rem; font-size: .86rem; font-weight: 600; border-radius: 10px;
+  border: 1px solid transparent; transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-primary:disabled, .btn-secondary:disabled { opacity: .55; cursor: not-allowed; }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--brand-300); }
+.btn-secondary:hover { border-color: var(--ink); }
+.btn-ghost { color: var(--brand-600); padding: .4rem .6rem; }
+.btn-ghost:hover { color: var(--ink); background: var(--brand-100); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .18rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 600;
+}
+
+.checker {
+  background-color: var(--brand-100);
+  background-image: linear-gradient(45deg, var(--brand-200) 25%, transparent 25%), linear-gradient(-45deg, var(--brand-200) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--brand-200) 75%), linear-gradient(-45deg, transparent 75%, var(--brand-200) 75%);
+  background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}

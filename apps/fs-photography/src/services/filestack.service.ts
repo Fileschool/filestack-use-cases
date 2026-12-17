@@ -35,7 +35,7 @@ export async function pickFiles(options: Partial<PickerOptions> = {}): Promise<I
   return new Promise<IStoredFile[]>((resolve, reject) => {
     client
       .picker({
-        fromSources: ['local_file_system', 'url', 'googledrive', 'dropbox', 'onedrive'],
+        fromSources: ['local_file_system', 'url', 'googledrive', 'onedrive'],
         ...options,
         onUploadDone: (response) => {
           resolve((response.filesUploaded ?? []).map(formatPickerMetadata));

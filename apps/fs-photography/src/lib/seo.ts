@@ -72,14 +72,6 @@ export const SITE: IDemoSite = {
     'Downloads are not behind a payment step, as they would be in a real gallery.',
     'The demo assumes Security is off for the Filestack application; signed URLs are not built.',
   ],
-  pages: [
-    { path: '/', title: 'School Photo Gallery Demo with Face Blurring' },
-    {
-      path: '/demo',
-      title: 'Review Faces and Publish a School Photo Shoot',
-      description:
-        'Detect faces in a school event shoot, match them to families, blur children without consent and publish watermarked galleries with Filestack.',
-    },
-  ],
+  pages: [{ path: '/', title: 'School Photo Gallery Demo with Face Blurring' }],
   themeColor: '#16130f',
 };

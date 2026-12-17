@@ -30,6 +30,15 @@ function resolveFilePath(url: string): string {
 }
 
 /**
+ * Vercel functions can only write to /tmp, so without Turso the database goes
+ * there. It's per instance and wiped on a cold start (the seed runs again),
+ * which is fine for a demo; set TURSO_DATABASE_URL to keep data.
+ */
+function vercelUrl(localUrl: string): string {
+  return `file:/tmp/${localUrl.split('/').pop()}`;
+}
+
+/**
  * Hosted deployments talk to Turso; local development falls back to a
  * file-backed libSQL database so there is nothing to install or sign up for.
  * Both speak the same protocol, so the query code below never has to branch.
@@ -44,7 +53,7 @@ function connect(): Client {
     });
   }
 
-  const url = process.env.LOCAL_DATABASE_URL ?? DEFAULT_LOCAL_URL;
+  const url = process.env.LOCAL_DATABASE_URL ?? (process.env.VERCEL ? vercelUrl(DEFAULT_LOCAL_URL) : DEFAULT_LOCAL_URL);
 
   if (!url.startsWith("file:")) {
     return createClient({ url });

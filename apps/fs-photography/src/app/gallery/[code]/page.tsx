@@ -30,7 +30,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ code: 
             <p className="mt-3 text-sm" style={{ color: 'var(--brand-600)' }}>
               Your gallery isn&apos;t published yet. The photographer is still reviewing the shoot.
             </p>
-            <Link href="/demo" className="btn-secondary mt-6">Open the studio to publish it</Link>
+            <Link href="/" className="btn-secondary mt-6">Open the studio to publish it</Link>
           </div>
         )}
       </main>

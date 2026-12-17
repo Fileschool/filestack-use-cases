@@ -19,7 +19,7 @@ export async function pickImage(): Promise<string | null> {
         accept: ['image/*'],
         maxFiles: 1,
         maxSize: 20 * 1024 * 1024,
-        fromSources: ['local_file_system', 'url', 'googledrive', 'dropbox'],
+        fromSources: ['local_file_system', 'url', 'googledrive'],
         onUploadDone: (res) => resolve(res.filesUploaded?.[0]?.handle ?? null),
         onCancel: () => resolve(null),
         onFileUploadFailed: (_f, error) => reject(error),

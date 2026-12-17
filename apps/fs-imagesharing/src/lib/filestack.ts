@@ -44,10 +44,11 @@ export function pinUrl(source: string, width: number): string {
  * from a CDN URL and fetch the original by its handle. So the server stores
  * this cleaned version as a new file and deletes the original.
  * rotate=deg:exif runs first so the photo keeps its orientation once the
- * EXIF orientation flag is gone.
+ * EXIF orientation flag is gone. output=strip:true removes the EXIF data.
+ * (no_metadata returned the file unchanged in our test, GPS included.)
  */
 export function cleanCopyUrl(handle: string): string {
-  return fsUrl(handle, ['rotate=deg:exif', 'no_metadata']);
+  return fsUrl(handle, ['rotate=deg:exif', 'output=strip:true']);
 }
 
 /** Grid widths. The browser picks one from srcset; each is one cached CDN derivative. */

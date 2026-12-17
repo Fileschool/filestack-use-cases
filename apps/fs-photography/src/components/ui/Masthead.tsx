@@ -29,9 +29,9 @@ export function Masthead({ area }: { area?: string }) {
               </span>
             ))}
           </nav>
-          <Link href="/demo" className="btn-secondary ml-auto shrink-0 lg:ml-0">
-            Studio
-          </Link>
+          <a href="#gallery" className="btn-secondary ml-auto shrink-0 lg:ml-0">
+            Find a gallery
+          </a>
         </div>
       </header>
     </>

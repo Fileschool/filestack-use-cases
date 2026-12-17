@@ -37,7 +37,7 @@ export async function pickPhoto(): Promise<IUpload | null> {
         maxFiles: 1,
         maxSize: 15 * 1024 * 1024,
         imageMax: [2400, 2400],
-        fromSources: ['local_file_system', 'url', 'webcam', 'googledrive', 'dropbox'],
+        fromSources: ['local_file_system', 'url', 'webcam', 'googledrive'],
         transformations: { crop: true, rotate: true, circle: false },
         onUploadDone: (response) => {
           const file = response.filesUploaded?.[0];

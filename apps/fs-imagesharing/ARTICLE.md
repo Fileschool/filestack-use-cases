@@ -14,6 +14,15 @@ This walkthrough covers the upload, the cleaned copy, the grid, and the 48-hour 
 ![The Corkboard board: a masonry grid of sample photos with captions](article-images/01-board.jpg)
 *The board with its twelve samples, each stored in Filestack and served as a resized WebP.*
 
+## Key takeaways
+
+- **Strip metadata from the stored file, not just the URL.** A processing URL contains the original's handle. Store a cleaned copy and delete the original.
+- **Use output=strip:true, and check it.** In our test, `no_metadata` left the GPS in place. `output=strip:true` removed every EXIF tag. Rotate with `rotate=deg:exif` first, or sideways phone photos stay sideways.
+- **A handle from the browser is a claim.** Check the upload is minutes old, with the metadata endpoint, before you post or delete it.
+- **Reserve space with imagesize.** Width and height from Filestack keep a masonry grid from jumping as photos load.
+- **Expiry is your job.** Hide expired photos in the query, and delete the files with a signed remove call on a schedule.
+- **Moderate before going public.** The demo has none. Add a report button and SFW detection first.
+
 ## What We're Building
 
 Visitors open the board and see a masonry grid of photos. They click **Share a photo**, pick one with the Filestack picker, add a caption and post it. Every other visitor sees it on their next refresh (the board re-fetches every 20 seconds). Forty-eight hours later, it's deleted from the board and from Filestack storage.
@@ -41,7 +50,7 @@ client.picker({
   maxFiles: 1,
   maxSize: 15 * 1024 * 1024,
   imageMax: [2400, 2400],
-  fromSources: ['local_file_system', 'url', 'webcam', 'googledrive', 'dropbox'],
+  fromSources: ['local_file_system', 'url', 'webcam', 'googledrive'],
   transformations: { crop: true, rotate: true, circle: false },
   onUploadDone: (response) => resolve(toUpload(response.filesUploaded[0])),
 });
@@ -49,14 +58,25 @@ client.picker({
 
 `imageMax` shrinks images larger than 2400 px, keeping the aspect ratio. A 12 MP phone photo becomes 2400 px on its longest side, which is still more than any tile on the board needs. The filestack-js reference says it applies to JPEG, PNG and BMP, so an iPhone HEIC photo goes up at full size.
 
+![The Filestack picker over the board with one photo, shed.jpg (702 KB), selected](article-images/02-picker.jpg)
+*The picker with a test photo selected. Sources: device, link, webcam and Google Drive.*
+
 After the upload, a small sheet asks for a caption and an optional name. Nothing is on the board yet.
+
+![The "Pin it to the board" sheet: a photo of seedlings, the caption "Seedlings, week two", the name Grace, and a Post for 48 hours button](article-images/03-compose.jpg)
+*The compose sheet. The preview is already a Filestack URL.*
+
+Posting took 3.8 seconds in our production run, which covers storing the clean copy, deleting the original and reading the size. The pin lands at the top of the board with its timer:
+
+![The board with the new seedlings photo top left, marked "48 h left" and "Yours"](article-images/04-posted.jpg)
+*The new pin. "Yours" shows only in the browser that posted it.*
 
 ## Step 2: Stripping the Location, Properly
 
-Filestack has a `no_metadata` task, so the obvious move is to add it to every delivery URL:
+The obvious move is to strip the metadata in every delivery URL:
 
 ```plaintext
-https://cdn.filestackcontent.com/resize=width:480/no_metadata/<handle>
+https://cdn.filestackcontent.com/resize=width:480/output=strip:true/<handle>
 ```
 
 The trouble is the last part of that URL. Anyone can delete the tasks and request `https://cdn.filestackcontent.com/<handle>`, and they get the original file, with its EXIF data still in it. The metadata is stripped from what we *show*, not from what we *store*.
@@ -66,7 +86,7 @@ So when someone posts, the server stores a cleaned copy as a new file and delete
 ```ts
 // src/lib/filestack.ts
 export function cleanCopyUrl(handle: string): string {
-  return fsUrl(handle, ['rotate=deg:exif', 'no_metadata']);
+  return fsUrl(handle, ['rotate=deg:exif', 'output=strip:true']);
 }
 
 // src/lib/actions/pins.ts
@@ -78,7 +98,27 @@ await removeFile(input.handle);
 
 `storeFromUrl` is a POST to Filestack's store endpoint with the processing URL as the source. The cleaned copy is a file with its own handle, and that handle is the only one the board ever shows.
 
-> **To fill in after a test run:** run `exiftool` on an original phone photo and on the stored copy, and show the GPS lines before and after.
+### Why Not no_metadata?
+
+Our first version used Filestack's `no_metadata` task, because the name says exactly what we wanted. Then we posted a test photo through the board and read the EXIF of the stored copy. The test photo was tagged as an iPhone 15, with orientation 6 (stored sideways) and GPS coordinates in central London.
+
+The copy came back upright, so `rotate=deg:exif` had worked. But it still said iPhone 15, and the GPS coordinates were all still there.
+
+So we tried the variations on the stored copy, and read the EXIF of each result:
+
+| Tasks | EXIF tags left | GPS |
+|---|---|---|
+| `no_metadata` | 8 | Still there |
+| `rotate=deg:exif/no_metadata` | 8 | Still there |
+| `resize=width:1599/no_metadata` | 8 | Still there |
+| `output=format:jpg,strip:true` | 0 | Gone |
+| `output=strip:true` | 0 | Gone |
+
+`no_metadata` on its own returned the file byte for byte unchanged, 320,913 bytes in and out. `output=strip:true` removed every EXIF tag and kept the original format, so a PNG stays a PNG.
+
+With `rotate=deg:exif/output=strip:true` in place, we posted the same photo again. The stored copy was 1600 by 1067, upright, with zero EXIF tags: no GPS, no camera model, no orientation flag.
+
+The lesson is broader than this one task: **test a privacy feature on a real file and read the output.** A task name is not a test result.
 
 ## Step 3: A Handle Is a Claim, Not Proof
 
@@ -108,6 +148,9 @@ When a photo is posted, the server generates a random token, stores its SHA-256 
 const token = randomBytes(18).toString('base64url');
 // stored: hash(token). returned to the browser: token.
 ```
+
+![The lightbox for the seedlings photo: "Comes down in 48 h. The file is then deleted from storage." and a Take it down now button](article-images/05-take-it-down.jpg)
+*The lightbox in the posting browser. We pressed the button after this screenshot, and the pin was gone from the board.*
 
 The lightbox shows **Take it down now** only when the browser has a token for that pin. The server hashes what it's sent and compares. Clear your browser data and you lose the button, and the photo expires on schedule anyway.
 
@@ -159,7 +202,9 @@ await fetch(`${API}/file/${handle}?key=${KEY}&policy=${policy}&signature=${signa
 
 If the delete fails, the row stays (it's already hidden) and the next sweep tries again. A board nobody visits never sweeps, so there's also `GET /api/cron/sweep`, protected by a `CRON_SECRET`, for a scheduler to call.
 
-> **To fill in after a test run:** set one pin's `expires_at` to the past, load the board, and show the DELETE response and the file returning 404 from the CDN.
+This only works with `FILESTACK_APP_SECRET` set. Our first test ran without it, and the sweep had a bug: when it couldn't delete, it still dropped the row, so the app forgot about a file that was still in storage. Now the sweep does nothing without the secret, and the rows stay (hidden) until it can delete them. The take-down button works the same way: if the delete fails, it expires the pin instead of forgetting it.
+
+> **To fill in after a test run:** with the app secret set, expire a pin, load the board, and show the DELETE response and the file's metadata returning 404.
 
 ## A Problem We Hit: 403 From Localhost
 
@@ -167,7 +212,7 @@ The first time we opened the board with a key, every tile was a broken image. Th
 
 That points at a domain allowlist on our Filestack application, and posting through the picker failed from localhost in the same test, which fits. If your images fail only in development, check the application's allowed domains and add `localhost`, before you debug your code.
 
-> **To fill in after a test run:** once localhost is allowed, post a phone photo through the picker and record the post, the clean copy and the delete.
+Our application allowed `127.0.0.1` but not `localhost`, so running the app on `http://127.0.0.1:3000` fixed it. Posting a photo through the picker from there took about 4 seconds, including storing the cleaned copy and reading its size.
 
 ## The Samples
 
@@ -183,20 +228,11 @@ The twelve samples start as Unsplash URLs. The first time the board loads with a
 
 **Keep the sweep running.** On a hosted deployment, schedule the cron route. Hiding expired photos is instant, but deleting the files is what you promised your users.
 
-## Key takeaways
-
-- **Strip metadata from the stored file, not just the URL.** A processing URL contains the original's handle. Store a cleaned copy and delete the original.
-- **Rotate by EXIF before stripping it.** `rotate=deg:exif` then `no_metadata`, or sideways phone photos stay sideways.
-- **A handle from the browser is a claim.** Check the upload is minutes old, with the metadata endpoint, before you post or delete it.
-- **Reserve space with imagesize.** Width and height from Filestack keep a masonry grid from jumping as photos load.
-- **Expiry is your job.** Hide expired photos in the query, and delete the files with a signed remove call on a schedule.
-- **Moderate before going public.** The demo has none. Add a report button and SFW detection first.
-
 ## Further reading
 
 | Topic | Link |
 |---|---|
-| Processing API: resize, rotate, no_metadata, imagesize | [Processing API docs](https://www.filestack.com/docs/api/processing/) |
+| Processing API: resize, rotate, output, imagesize | [Processing API docs](https://www.filestack.com/docs/api/processing/) |
 | File API: metadata, store and delete | [File API docs](https://www.filestack.com/docs/api/file/) |
 | Security: policies and signatures | [Security policies docs](https://www.filestack.com/docs/security/policies/) |
 | Moderating uploads with SFW detection | [Read the article](../../articles/how-to-moderate-uploaded-images-with-sfw-detection/article.md) |

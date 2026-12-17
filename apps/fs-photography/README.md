@@ -14,8 +14,7 @@ A Filestack use case. A photographer uploads a whole shoot, and Shutterline deli
 
 ## Pages
 
-- `/`: the studio's site, with "find your gallery".
-- `/demo`: the studio. Review faces, set consent, publish.
+- `/`: the studio. Review faces, set consent, publish, and find a family's gallery below it. (`/demo` redirects here.)
 - `/gallery/<code>`: one family's gallery (try `OKA-2741` or `LIN-5180` after publishing).
 
 ## How consent works

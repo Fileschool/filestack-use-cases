@@ -12,7 +12,7 @@ export const BRAND = {
     'You can take your own photo down early from this browser.',
   ],
   filestack: {
-    features: 'Picker · no_metadata · resize · output · imagesize · delete',
+    features: 'Picker · output strip · resize · output · imagesize · delete',
     blurb:
       'Corkboard is a fictional board built to show Filestack for user-generated images. Uploads, storage, processing and deletion are real Filestack calls.',
     chain:

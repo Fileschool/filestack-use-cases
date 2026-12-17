@@ -23,7 +23,7 @@ export function GalleryView({ data }: { data: IGalleryData }) {
         <div>
           <h1 className="font-display text-4xl">{family.name}</h1>
           <p className="mt-2 text-sm" style={{ color: 'var(--brand-600)' }}>
-            {photos.length} photos from {shoot.shotOn}, photographed by {shoot.photographer}.
+            {photos.length} {photos.length === 1 ? 'photo' : 'photos'} from {shoot.shotOn}, photographed by {shoot.photographer}.
           </p>
         </div>
         {zip && photos.length > 0 && (

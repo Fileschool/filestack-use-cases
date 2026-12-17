@@ -12,6 +12,9 @@ const cache = globalThis as unknown as { __corkboardSamples?: Promise<number> };
  * hidden from the board) and the next sweep tries again.
  */
 export async function sweepExpired(now = Date.now()): Promise<{ removed: number; failed: number }> {
+  // Without the app secret nothing can be deleted. Keep the rows (expired
+  // photos are already hidden) so the files can still be deleted once it's set.
+  if (!canDelete()) return { removed: 0, failed: 0 };
   const client = await db();
   const { rows } = await client.execute({
     sql: `SELECT id, source FROM pins WHERE kind = 'user' AND expires_at <= ?`,
@@ -22,7 +25,7 @@ export async function sweepExpired(now = Date.now()): Promise<{ removed: number;
   let failed = 0;
   for (const row of rows) {
     const source = String(row.source);
-    const gone = !canDelete() || isUrlSource(source) || (await removeFile(source));
+    const gone = isUrlSource(source) || (await removeFile(source));
     if (!gone) {
       failed += 1;
       continue;

@@ -85,8 +85,12 @@ export async function removePin(id: string, token: string): Promise<{ ok: boolea
   const row = rows[0];
   if (!row || typeof token !== 'string' || hash(token) !== row.owner_hash) return { ok: false };
 
-  await removeFile(String(row.source));
-  await client.execute({ sql: 'DELETE FROM pins WHERE id = ?', args: [id] });
+  if (await removeFile(String(row.source))) {
+    await client.execute({ sql: 'DELETE FROM pins WHERE id = ?', args: [id] });
+  } else {
+    // Couldn't delete the file yet: expire the pin so it's hidden now and the sweep retries.
+    await client.execute({ sql: 'UPDATE pins SET expires_at = ? WHERE id = ?', args: [Date.now(), id] });
+  }
   revalidatePath('/');
   return { ok: true };
 }

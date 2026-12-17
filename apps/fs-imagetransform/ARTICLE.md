@@ -9,6 +9,14 @@ It's deliberately small. Pick an image, move the controls, and the page shows th
 ![Three outputs from the editor: a round avatar on a transparent background, a sepia photo with a white border, and a wide crop with a vignette](article-images/01-presets.jpg)
 *Three presets, straight from the CDN: Avatar (PNG), Old print (JPG) and Blog header (WebP).*
 
+## Key takeaways
+
+- **The editor is a settings object and one function.** `buildTasks` turns settings into Filestack tasks; the CDN does the rest.
+- **Order the tasks deliberately.** Rotate, resize, filter, frame, output. Tasks run left to right.
+- **Debounce the image, not the UI.** The URL chips update on every change; the image request waits 450 ms.
+- **Never store a URL the browser wrote.** The server rebuilds the chain from validated settings before saving a copy.
+- **Clean up uploads.** The demo keeps everything. Delete uploads on a schedule in a real app.
+
 ## What It Does
 
 | Control | Filestack task |
@@ -35,7 +43,11 @@ buildTasks({ width: 1080, aspect: '1:1', look: 'sepia', strength: 80, radius: 40
 // ]
 ```
 
-The page joins them into `https://cdn.filestackcontent.com/<tasks>/<handle>` and puts the result in an `<img>`. The presets (Square post, Blog header, Avatar, Old print, Black and white) are just saved settings.
+The page joins them into `https://cdn.filestackcontent.com/<tasks>/<handle>` and puts the result in an `<img>`.
+
+![The Retouch editor with the Old print preset: a sepia lake photo with a white border, and the controls on the right](article-images/02-editor-old-print.jpg)
+*The editor with **Old print** applied. The controls on the right are the settings object; the chips under the image are the tasks it becomes.*
+ The presets (Square post, Blog header, Avatar, Old print, Black and white) are just saved settings.
 
 ## The Order Is the Recipe
 
@@ -89,6 +101,9 @@ const tasks = buildTasks(settings); // clamps every number, rejects unknown valu
 
 `buildTasks` runs every value through `normalise` first, which clamps numbers to their ranges and replaces anything unexpected with a default. Whatever the browser sends, the server only ever stores a chain the editor could have produced.
 
+![The URL bar showing resize, sepia, border and output chips, "Saved as a new file", and the saved copy in a strip below](article-images/03-saved-copy.jpg)
+*Save a copy took 3.4 seconds in our production run. The new handle appears under the URL and in the strip.*
+
 Saved copies appear in a strip under the editor. Each one is a separate file, so deleting the original upload doesn't affect it.
 
 ## Things to Sort Out Before Production
@@ -98,14 +113,6 @@ Saved copies appear in a strip under the editor. Each one is a separate file, so
 **Turn Security on.** The demo assumes it's off. With it on, every preview URL needs a policy, so you'd sign a short-lived one on the server when an image is picked.
 
 **Watch the Transform tab.** Even with the debounce, an editor makes many more transformations than a page that shows fixed sizes. The Transform tab in Filestack Analytics shows how many.
-
-## Key takeaways
-
-- **The editor is a settings object and one function.** `buildTasks` turns settings into Filestack tasks; the CDN does the rest.
-- **Order the tasks deliberately.** Rotate, resize, filter, frame, output. Tasks run left to right.
-- **Debounce the image, not the UI.** The URL chips update on every change; the image request waits 450 ms.
-- **Never store a URL the browser wrote.** The server rebuilds the chain from validated settings before saving a copy.
-- **Clean up uploads.** The demo keeps everything. Delete uploads on a schedule in a real app.
 
 ## Further reading
 
