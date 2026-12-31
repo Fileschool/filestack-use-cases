@@ -104,9 +104,33 @@ export function siteUrl(site: Pick<IDemoSite, 'slug'>, path = '/'): string {
   return `${siteOrigin()}${base}${suffix}`;
 }
 
+/**
+ * Where each demo is live today, by slug ('' = the directory). Cross-links use these, because the
+ * filestack.com/use-cases/demos/ paths are not served yet and return 404.
+ */
+export const LIVE_DEMO_URLS: Record<string, string> = {
+  '': 'https://fs-demo-directory.netlify.app',
+  forms: 'https://filestack-use-cases-vb2l.vercel.app',
+  healthcare: 'https://fs-halden-health.netlify.app',
+  'photo-book': 'https://fs-foliobound.netlify.app',
+  'image-sharing': 'https://fs-corkboard.netlify.app',
+  'image-transformations': 'https://fs-retouch.netlify.app',
+  photography: 'https://fs-shutterline.netlify.app',
+  insurance: 'https://filestack-use-cases-insure.vercel.app',
+  legal: 'https://filestack-use-cases-eslo.vercel.app',
+  recruitment: 'https://filestack-use-cases-recruitment.vercel.app',
+  expenses: 'https://filestack-use-cases.vercel.app',
+  mailroom: 'https://filestack-use-cases-5321.vercel.app',
+  marketplace: 'https://filestack-use-cases-rrtc.vercel.app',
+  construction: 'https://filestack-use-cases-rd7u.vercel.app',
+  education: 'https://filestack-use-cases-fs-filesharing.vercel.app',
+  'real-estate': 'https://filestack-use-cases-fs-realestate.vercel.app',
+  'file-sharing': 'https://fs-fireshare.netlify.app',
+};
+
 /** The public URL of another demo. Used for cross-links, so it ignores the override. */
 export function otherDemoUrl(slug: string): string {
-  return `${siteOrigin()}${demoPath(slug)}`;
+  return LIVE_DEMO_URLS[slug] ?? `${siteOrigin()}${demoPath(slug)}`;
 }
 
 /** Prefixes a same-app path with the routing base path, for fetch() and raw <a>. */

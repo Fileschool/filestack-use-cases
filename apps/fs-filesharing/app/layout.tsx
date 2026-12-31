@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { rootMetadata, viewport as buildViewport } from '@repo/seo';
+import { GoogleAnalytics } from '@repo/seo/components';
 import { SITE } from '@/lib/seo';
 
 const geistSans = Geist({
@@ -27,6 +28,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <GoogleAnalytics site={SITE} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

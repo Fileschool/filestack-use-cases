@@ -205,20 +205,52 @@ export function GoogleTagManagerNoScript({ site }: { site: Pick<IDemoSite, 'gtmI
   );
 }
 
-/** GA4 through gtag.js, for a demo with its own data stream. Render it inside <head> in the root layout. */
-export function GoogleAnalytics({ site }: { site: Pick<IDemoSite, 'gaId'> }) {
-  // Production builds only, so local development never shows up in analytics.
-  if (process.env.NODE_ENV !== 'production' || !site.gaId || !GA_ID.test(site.gaId)) return null;
-  const id = site.gaId;
+/**
+ * UTM tags for links to filestack.com, so Filestack's own GA4 can tell which demo, and which link in it,
+ * sent a visitor. Added at click time (click, middle click, right click), so canonical URLs, metadata
+ * and structured data never carry them. Links that already have utm_source are left alone.
+ *   utm_source   <slug>-demo, e.g. healthcare-demo
+ *   utm_medium   referral
+ *   utm_campaign use-case-demos
+ *   utm_content  the link's text, e.g. get-your-api-key
+ */
+export function filestackUtmParams(slug: string, linkText: string): Record<string, string> {
+  const content = linkText.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  return {
+    utm_source: `${slug || 'directory'}-demo`,
+    utm_medium: 'referral',
+    utm_campaign: 'use-case-demos',
+    utm_content: content || 'link',
+  };
+}
+
+const SLUG = /^[a-z0-9-]*$/;
+
+function utmScript(slug: string): string {
+  return `(function(){var s='${slug || 'directory'}-demo';function t(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href)}catch(_){return}var h=u.hostname;if(!(h==='filestack.com'||h.slice(-14)==='.filestack.com')||u.searchParams.has('utm_source'))return;var c=(a.textContent||a.getAttribute('aria-label')||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'link';u.searchParams.set('utm_source',s);u.searchParams.set('utm_medium','referral');u.searchParams.set('utm_campaign','use-case-demos');u.searchParams.set('utm_content',c);a.href=u.toString()}['click','auxclick','contextmenu'].forEach(function(n){document.addEventListener(n,t,true)})})();`;
+}
+
+/**
+ * GA4 through gtag.js for the demo's own data stream, plus UTM tags on links to filestack.com.
+ * Render it inside <head> in the root layout. Production builds only, so local development never
+ * shows up in analytics.
+ */
+export function GoogleAnalytics({ site }: { site: Pick<IDemoSite, 'gaId' | 'slug'> }) {
+  if (process.env.NODE_ENV !== 'production') return null;
+  const id = site.gaId && GA_ID.test(site.gaId) ? site.gaId : null;
+  const slug = SLUG.test(site.slug) ? site.slug : '';
   return (
     <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
-      <script
-        // Google's standard snippet; the id is checked against GA_ID above.
-        dangerouslySetInnerHTML={{
-          __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`,
-        }}
-      />
+      {id && <script async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />}
+      {id && (
+        <script
+          // Google's standard snippet; the id is checked against GA_ID above.
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`,
+          }}
+        />
+      )}
+      <script dangerouslySetInnerHTML={{ __html: utmScript(slug) }} />
     </>
   );
 }

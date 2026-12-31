@@ -64,7 +64,7 @@ export default function DashboardPage() {
           <span className="hidden sm:inline text-white/20">·</span>
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/filestack/filestack-use-cases"
+              href="https://github.com/Fileschool/filestack-use-cases"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 font-semibold uppercase hover:text-[#c4a77d] transition"

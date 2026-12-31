@@ -1,0 +1,6 @@
+[build]
+  command = "npx turbo run build --filter=fs-directory"
+  publish = "apps/fs-directory/.next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

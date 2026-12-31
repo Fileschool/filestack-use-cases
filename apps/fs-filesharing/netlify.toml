@@ -1,0 +1,6 @@
+[build]
+  command = "npx turbo run build --filter=fs-filesharing"
+  publish = "apps/fs-filesharing/.next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
