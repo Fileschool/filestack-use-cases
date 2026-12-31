@@ -5,6 +5,7 @@ import { Navbar } from "@/components/features/Navbar";
 import { Footer } from "@/components/features/Footer";
 import { Tour } from "@/components/features/Tour";
 import { rootMetadata, viewport as buildViewport } from '@repo/seo';
+import { GoogleAnalytics } from '@repo/seo/components';
 import { SITE } from '@/lib/seo';
 
 const inter = Inter({ subsets: ["latin"] });
@@ -20,6 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <GoogleAnalytics site={SITE} />
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"

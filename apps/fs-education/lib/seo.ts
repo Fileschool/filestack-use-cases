@@ -95,4 +95,5 @@ export const SITE: IDemoSite = {
   ],
   pages: [{ path: '/', title: 'Coursework Marking and PDF Annotation Demo' }],
   themeColor: '#18181b',
+  gaId: 'G-3N0P68FL54',
 };

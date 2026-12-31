@@ -8,6 +8,8 @@ We built a demo studio for this on Filestack and called it **Shutterline**. The 
 
 This walkthrough covers the face tasks, the rule that decides who sees whom, and what we found when we ran face detection on the eight photos in the demo shoot.
 
+You can try the live demo at [fs-shutterline.netlify.app](https://fs-shutterline.netlify.app).
+
 ## Key takeaways
 
 - **detect_faces returns numbered boxes.** `export:true` gives JSON: an `id`, `x`, `y`, `width` and `height` per face, in pixels of the image it ran on.
@@ -219,6 +221,7 @@ That points at a domain allowlist on the Filestack application. If your images f
 
 Shutterline is mostly Filestack plus one function of our own. Filestack finds, blurs and crops faces, watermarks proofs, builds the contact sheet and the zip. The app decides who sees whom, stores every blurred version as a file, and refuses to deliver anything it hasn't checked.
 
+- [Live demo: fs-shutterline.netlify.app](https://fs-shutterline.netlify.app)
 - [Code: apps/fs-photography](https://github.com/Fileschool/filestack-use-cases/tree/main/apps/fs-photography)
 - [Processing API docs](https://www.filestack.com/docs/api/processing/)
 - [Get a free Filestack API key](https://www.filestack.com/signup-free/)

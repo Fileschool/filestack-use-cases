@@ -64,4 +64,5 @@ export const SITE: IDemoSite = {
   ],
   pages: [{ path: '/', title: 'Patient Intake Demo With Photo De-identification' }],
   themeColor: '#0e3b33',
+  gaId: 'G-7NJHGXEXX9',
 };

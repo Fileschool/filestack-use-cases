@@ -1,0 +1,6 @@
+[build]
+  command = "npx turbo run build --filter=fs-healthcare"
+  publish = "apps/fs-healthcare/.next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

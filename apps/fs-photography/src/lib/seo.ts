@@ -74,4 +74,5 @@ export const SITE: IDemoSite = {
   ],
   pages: [{ path: '/', title: 'School Photo Gallery Demo with Face Blurring' }],
   themeColor: '#16130f',
+  gaId: 'G-NY3VCZXSX5',
 };

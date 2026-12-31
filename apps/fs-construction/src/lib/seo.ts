@@ -88,4 +88,5 @@ export const SITE: IDemoSite = {
   ],
   pages: [{ path: '/', title: 'Construction Drawing Viewer Demo' }],
   themeColor: '#141414',
+  gaId: 'G-2E46V2P101',
 };

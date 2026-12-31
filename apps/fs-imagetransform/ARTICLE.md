@@ -9,6 +9,8 @@ It's deliberately small. Pick an image, move the controls, and the page shows th
 ![Three outputs from the editor: a round avatar on a transparent background, a sepia photo with a white border, and a wide crop with a vignette](article-images/01-presets.jpg)
 *Three presets, straight from the CDN: Avatar (PNG), Old print (JPG) and Blog header (WebP).*
 
+You can try the live demo at [fs-retouch.netlify.app](https://fs-retouch.netlify.app).
+
 ## Key takeaways
 
 - **The editor is a settings object and one function.** `buildTasks` turns settings into Filestack tasks; the CDN does the rest.
@@ -127,6 +129,7 @@ Saved copies appear in a strip under the editor. Each one is a separate file, so
 
 Retouch is a settings object, one function that turns it into tasks in a fixed order, and a debounce. Filestack does all the image work, and the URL bar makes it visible.
 
+- [Live demo: fs-retouch.netlify.app](https://fs-retouch.netlify.app)
 - [Code: apps/fs-imagetransform](https://github.com/Fileschool/filestack-use-cases/tree/main/apps/fs-imagetransform)
 - [Processing API docs](https://www.filestack.com/docs/api/processing/)
 - [Get a free Filestack API key](https://dev.filestack.com/signup/free/)

@@ -65,4 +65,5 @@ export const SITE: IDemoSite = {
   ],
   pages: [{ path: '/', title: 'Image Sharing Board Demo with Expiring Uploads' }],
   themeColor: '#17120e',
+  gaId: 'G-H9K2ZBZRFL',
 };

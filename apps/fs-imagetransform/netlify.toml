@@ -1,0 +1,6 @@
+[build]
+  command = "npx turbo run build --filter=fs-imagetransform"
+  publish = "apps/fs-imagetransform/.next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

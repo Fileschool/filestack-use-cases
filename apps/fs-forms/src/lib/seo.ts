@@ -66,4 +66,5 @@ export const SITE: IDemoSite = {
     { path: '/new', title: 'Create a Form With a File Upload' },
   ],
   themeColor: '#14161f',
+  gaId: 'G-HESDT9GN2G',
 };

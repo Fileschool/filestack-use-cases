@@ -9,6 +9,8 @@ We built a photo book builder called **Foliobound** that tells you before you pa
 ![Six photos, each with a print quality badge: five "Prints OK" or "Prints sharp", and a bridge photo marked "Too small" at 53 dpi with an Upscale button](article-images/01-photos-checked.jpg)
 *The sample photos checked for an 8 × 8 inch book, one photo per page. The bridge is 640 × 427 px: 53 dpi.*
 
+You can try the live demo at [fs-foliobound.netlify.app](https://fs-foliobound.netlify.app).
+
 ## Key takeaways
 
 - **Print quality is a sum.** `imagesize` gives the pixels, the layout gives the inches, and the smaller of width/inches and height/inches is the dpi you'll actually print at.
@@ -184,6 +186,7 @@ The two runs since then both built the PDF, in 22 and 25 seconds. Upscaling uses
 
 The useful part of this app is one division: pixels from `imagesize`, inches from the layout. Everything after that, from upscaling to collage pages to the PDF, is a Filestack URL that the server stores. If we built it again, we'd render before storing from the start.
 
+- [Live demo: fs-foliobound.netlify.app](https://fs-foliobound.netlify.app)
 - [Code: apps/fs-photobook](https://github.com/Fileschool/filestack-use-cases/tree/main/apps/fs-photobook)
 - [Processing API docs](https://www.filestack.com/docs/api/processing/)
 - [Get a free Filestack API key](https://dev.filestack.com/signup/free/)

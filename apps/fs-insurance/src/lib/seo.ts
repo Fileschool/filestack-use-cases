@@ -97,4 +97,5 @@ export const SITE: IDemoSite = {
     },
   ],
   themeColor: '#0f2a4a',
+  gaId: 'G-QE0QM0CT5K',
 };

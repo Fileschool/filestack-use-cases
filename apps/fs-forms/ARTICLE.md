@@ -16,6 +16,8 @@ This walkthrough covers the builder, the share link, the upload, the checks on s
 ![The Stack Forms console for a form: the share link, and one response with a photo and a PDF thumbnail](article-images/07-responses.jpg)
 *A form's console. The share link sits at the top, and each response shows thumbnails of its files.*
 
+You can try the live demo at [filestack-use-cases-vb2l.vercel.app](https://filestack-use-cases-vb2l.vercel.app).
+
 ## Key takeaways
 
 - **Every form gets one file input.** It isn't a question type you can forget to add. The builder lets you set its label, hint, accepted types and maximum number of files.
@@ -193,6 +195,7 @@ If your uploads fail only in development, check the application's allowed domain
 
 The builder and the share link are ordinary web app work. What makes the file side trustworthy is asking Filestack about every handle before saving it, and saving Filestack's answer rather than the browser's. Everything the response page shows, from thumbnails to PDF pages to the zip, is a Filestack URL.
 
+- [Live demo: filestack-use-cases-vb2l.vercel.app](https://filestack-use-cases-vb2l.vercel.app)
 - [Code: apps/fs-forms](https://github.com/Fileschool/filestack-use-cases/tree/main/apps/fs-forms)
 - [File API docs](https://www.filestack.com/docs/api/file/)
 - [Get a free Filestack API key](https://dev.filestack.com/signup/free/)

@@ -75,6 +75,10 @@ export interface IDemoSite {
   /** Indexable pages. Everything else should be noindex. */
   pages: IPage[];
   themeColor: string;
+  /** GA4 Measurement ID of this demo's data stream, e.g. G-HESDT9GN2G. Loaded in production builds only. */
+  gaId?: string;
+  /** Google Tag Manager container, e.g. GTM-T96CG77C. Use it instead of gaId when GA4 is set up inside the container, or page views count twice. */
+  gtmId?: string;
 }
 
 function trimSlashes(value: string): string {

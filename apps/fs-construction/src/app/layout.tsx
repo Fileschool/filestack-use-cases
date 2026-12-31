@@ -4,6 +4,7 @@ import './globals.css';
 import { QueryProvider } from '@/providers/QueryProvider';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { rootMetadata, viewport as buildViewport } from '@repo/seo';
+import { GoogleAnalytics } from '@repo/seo/components';
 import { SITE } from '@/lib/seo';
 
 const inter = Inter({
@@ -28,6 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
+      <head>
+        <GoogleAnalytics site={SITE} />
+      </head>
       <body className="min-h-screen antialiased">
         <QueryProvider>
           <AuthProvider>

@@ -165,3 +165,60 @@ export function DemoAbout({ site }: { site: IDemoSite }) {
     </section>
   );
 }
+
+const GTM_ID = /^GTM-[A-Z0-9]+$/;
+const GA_ID = /^G-[A-Z0-9]+$/;
+
+function gtmId(site: Pick<IDemoSite, 'gtmId'>): string | null {
+  // Production builds only, so local development never shows up in analytics.
+  if (process.env.NODE_ENV !== 'production' || !site.gtmId || !GTM_ID.test(site.gtmId)) return null;
+  return site.gtmId;
+}
+
+/** Google Tag Manager's loader. Render it inside <head> in the root layout. */
+export function GoogleTagManager({ site }: { site: Pick<IDemoSite, 'gtmId'> }) {
+  const id = gtmId(site);
+  if (!id) return null;
+  return (
+    <script
+      // Google's standard snippet; the id is checked against GTM_ID above.
+      dangerouslySetInnerHTML={{
+        __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`,
+      }}
+    />
+  );
+}
+
+/** Tag Manager's fallback for visitors without JavaScript. Render it first inside <body>. */
+export function GoogleTagManagerNoScript({ site }: { site: Pick<IDemoSite, 'gtmId'> }) {
+  const id = gtmId(site);
+  if (!id) return null;
+  return (
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${id}`}
+        height="0"
+        width="0"
+        style={{ display: 'none', visibility: 'hidden' }}
+      />
+    </noscript>
+  );
+}
+
+/** GA4 through gtag.js, for a demo with its own data stream. Render it inside <head> in the root layout. */
+export function GoogleAnalytics({ site }: { site: Pick<IDemoSite, 'gaId'> }) {
+  // Production builds only, so local development never shows up in analytics.
+  if (process.env.NODE_ENV !== 'production' || !site.gaId || !GA_ID.test(site.gaId)) return null;
+  const id = site.gaId;
+  return (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
+      <script
+        // Google's standard snippet; the id is checked against GA_ID above.
+        dangerouslySetInnerHTML={{
+          __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`,
+        }}
+      />
+    </>
+  );
+}

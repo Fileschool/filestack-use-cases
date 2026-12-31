@@ -114,4 +114,5 @@ export const SITE: IDemoSite = {
     },
   ],
   themeColor: '#881337',
+  gaId: 'G-DSNGRRP5XL',
 };

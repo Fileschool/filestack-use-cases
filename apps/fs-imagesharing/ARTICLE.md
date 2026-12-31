@@ -14,6 +14,8 @@ This walkthrough covers the upload, the cleaned copy, the grid, and the 48-hour 
 ![The Corkboard board: a masonry grid of sample photos with captions](article-images/01-board.jpg)
 *The board with its twelve samples, each stored in Filestack and served as a resized WebP.*
 
+You can try the live demo at [fs-corkboard.netlify.app](https://fs-corkboard.netlify.app).
+
 ## Key takeaways
 
 - **Strip metadata from the stored file, not just the URL.** A processing URL contains the original's handle. Store a cleaned copy and delete the original.
@@ -242,6 +244,7 @@ The twelve samples start as Unsplash URLs. The first time the board loads with a
 
 The board is the easy part. What makes it safe to run is deleting the original after storing a cleaned copy, checking that an upload is fresh before trusting its handle, and deleting files on schedule with a signed call. Filestack does the uploading, stripping, sizing and delivery, so the app's own code is mostly those three decisions.
 
+- [Live demo: fs-corkboard.netlify.app](https://fs-corkboard.netlify.app)
 - [Code: apps/fs-imagesharing](https://github.com/Fileschool/filestack-use-cases/tree/main/apps/fs-imagesharing)
 - [Processing API docs](https://www.filestack.com/docs/api/processing/)
 - [Get a free Filestack API key](https://dev.filestack.com/signup/free/)

@@ -46,4 +46,5 @@ export const SITE: IDemoSite = {
   ],
   pages: [{ path: '/', title: 'Image Transformation API Demo' }],
   themeColor: '#121417',
+  gaId: 'G-MJNE1BRVN6',
 };

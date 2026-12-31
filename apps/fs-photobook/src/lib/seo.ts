@@ -62,4 +62,5 @@ export const SITE: IDemoSite = {
   ],
   pages: [{ path: '/', title: 'Photo Book Builder Demo With Print Checks' }],
   themeColor: '#2b1d14',
+  gaId: 'G-37TD9X36X6',
 };

@@ -11,6 +11,8 @@ Halden Health is a fictional clinic. Every document in this article is a sample 
 ![The front desk view of a check-in: the insurance card, the photo ID with "1 face found", and a clinical photo with the face pixelated](article-images/02-front-desk-view.jpg)
 *What the front desk sees. The clinical photo at the bottom is a stored copy with the face pixelated. The original is never shown.*
 
+You can try the live demo at [fs-halden-health.netlify.app](https://fs-halden-health.netlify.app).
+
 ## Key takeaways
 
 - **Mask on the server and store a new file.** A CSS blur over the original hides nothing: the original's URL is still in the page. Staff only ever get the handle of the masked copy.
@@ -184,6 +186,7 @@ We haven't run this part end to end: our local environment doesn't have `FILESTA
 
 The rule that made this work: the front desk never receives a URL to the original. Everything they see is a stored copy made on the server, and every mask makes another one. When the one-step face task wasn't good enough, `detect_faces` plus a padded `partial_pixelate` was.
 
+- [Live demo: fs-halden-health.netlify.app](https://fs-halden-health.netlify.app)
 - [Code: apps/fs-healthcare](https://github.com/Fileschool/filestack-use-cases/tree/main/apps/fs-healthcare)
 - [Processing API docs](https://www.filestack.com/docs/api/processing/)
 - [Get a free Filestack API key](https://dev.filestack.com/signup/free/)
